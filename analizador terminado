@@ -1,0 +1,136 @@
+# ==========================
+# NODO BASE AST
+# ==========================
+
+class NodoAST:
+    def traducir(self):
+        pass
+
+
+# ==========================
+# PRINT
+# ==========================
+
+class Print(NodoAST):
+    def __init__(self, expresion):
+        self.expresion = expresion
+
+    def traducir(self):
+        return f'print {self.expresion}'
+
+
+# ==========================
+# PRINTLN
+# ==========================
+
+class Println(NodoAST):
+    def __init__(self, expresion):
+        self.expresion = expresion
+
+    def traducir(self):
+        return f'puts {self.expresion}'
+
+
+# ==========================
+# IF - ELSE
+# ==========================
+
+class If(NodoAST):
+    def __init__(self, condicion, bloque_if, bloque_else=None):
+        self.condicion = condicion
+        self.bloque_if = bloque_if
+        self.bloque_else = bloque_else
+
+    def traducir(self):
+        codigo = f"if {self.condicion}\n"
+
+        for inst in self.bloque_if:
+            codigo += "  " + inst.traducir() + "\n"
+
+        if self.bloque_else:
+            codigo += "else\n"
+            for inst in self.bloque_else:
+                codigo += "  " + inst.traducir() + "\n"
+
+        codigo += "end"
+        return codigo
+
+
+# ==========================
+# WHILE
+# ==========================
+
+class While(NodoAST):
+    def __init__(self, condicion, cuerpo):
+        self.condicion = condicion
+        self.cuerpo = cuerpo
+
+    def traducir(self):
+        codigo = f"while {self.condicion}\n"
+
+        for inst in self.cuerpo:
+            codigo += "  " + inst.traducir() + "\n"
+
+        codigo += "end"
+        return codigo
+
+
+# ==========================
+# FOR
+# ==========================
+
+class For(NodoAST):
+    def __init__(self, variable, inicio, fin, cuerpo):
+        self.variable = variable
+        self.inicio = inicio
+        self.fin = fin
+        self.cuerpo = cuerpo
+
+    def traducir(self):
+        codigo = f"for {self.variable} in {self.inicio}..{self.fin}\n"
+
+        for inst in self.cuerpo:
+            codigo += "  " + inst.traducir() + "\n"
+
+        codigo += "end"
+        return codigo
+
+
+# ==========================
+# PROGRAMA EJEMPLO
+# ==========================
+
+programa = [
+
+    Print('"Hola"'),
+    Println('"Mundo"'),
+
+    If(
+        "x > 5",
+        [Print('"Mayor"')],
+        [Print('"Menor"')]
+    ),
+
+    While(
+        "x < 10",
+        [Println("x")]
+    ),
+
+    For(
+        "i",
+        0,
+        5,
+        [Println("i")]
+    )
+]
+
+
+# ==========================
+# TRADUCCIÓN A RUBY
+# ==========================
+
+print("Código traducido a Ruby:\n")
+
+for instruccion in programa:
+    print(instruccion.traducir())
+    print()
